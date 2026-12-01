@@ -9,7 +9,17 @@ and the type of lane markings (solid / dashed).
 ## Planned documentation
 
 - Requirements: `docs/requirements.md`
-- Architecture: `docs/architecture.md`
+- Architecture: `docs/architecture.md` 
+
+## Build
+
+Requirements: CMake ≥ 3.20 and a C++20 compiler (GCC ≥ 11, Clang ≥ 14 or MSVC 2022).
+
+```bash
+cmake -S . -B build
+cmake --build build
+./build/hwp_sim --version
+```
 
 ## License
 
