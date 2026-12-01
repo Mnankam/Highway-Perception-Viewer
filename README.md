@@ -1,11 +1,16 @@
 # Highway Perception Viewer
 
-Ein C++20-Werkzeug, das darstellt, was ein (teil-)automatisiertes Fahrzeug auf der
-Autobahn mit Radar und Kamera wahrnimmt: andere Fahrzeuge auf der eigenen und den
-benachbarten Spuren und den Linientyp der Fahrbahnmarkierungen (durchgezogen/gestrichelt).
+A C++20 tool that visualizes what a (partially) automated vehicle perceives on the
+highway using radar and camera: other vehicles in the ego lane and adjacent lanes,
+and the type of lane markings (solid / dashed).
 
-> Status: in Entwicklung
+> Status: work in progress
 
-## Geplante Dokumentation
-- Anforderungen: `docs/requirements.md`
-- Architektur: `docs/architecture.md`
+## Planned documentation
+
+- Requirements: `docs/requirements.md`
+- Architecture: `docs/architecture.md`
+
+## License
+
+MIT – see [LICENSE](LICENSE)
