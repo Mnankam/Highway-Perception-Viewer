@@ -1,5 +1,8 @@
 # Requirements Specification – Highway Perception Viewer
 
+| | |
+|---|---|
+| Document version | 1.0 |
 | Status | Baseline for implementation v1.0 |
 | Purpose | Visualize what the radar and camera of a (partially) automated vehicle perceive on the highway |
 
@@ -14,6 +17,7 @@ It is intended for training, for discussing sensor limitations (field of view, o
 ## 2 Stakeholders
 
 | Role | Interest |
+|---|---|
 | Perception engineer | Understand sensor effects and fusion, vary parameters |
 | Systems / safety engineer | Document coverage, gaps and error rates |
 | Teacher / student | Clear illustration of "What does the car see?" |
@@ -22,6 +26,7 @@ It is intended for training, for discussing sensor limitations (field of view, o
 ## 3 Definitions
 
 | Term | Meaning |
+|---|---|
 | Ego vehicle | The vehicle carrying the sensors |
 | Ground truth (GT) | The actual state of the world, known from the simulation |
 | Detection | Raw measurement of one sensor in one cycle |
@@ -37,6 +42,7 @@ Verification methods: **T** = Test (automated), **D** = Demonstration, **I** = I
 ### 4.1 Scenario (SC)
 
 | ID | Requirement | Verification |
+|---|---|---|
 | REQ-F-SC-01 | The tool shall read scenarios from a human-readable text file describing road, ego vehicle, other vehicles and sensors. | T |
 | REQ-F-SC-02 | The road shall support 1–6 lanes with configurable lane width and a line type per lane marking. | T |
 | REQ-F-SC-03 | The tool shall support the vehicle classes car, truck and motorcycle with start position, speed and class-typical dimensions. | T |
@@ -47,6 +53,7 @@ Verification methods: **T** = Test (automated), **D** = Demonstration, **I** = I
 ### 4.2 Sensors (SEN)
 
 | ID | Requirement | Verification |
+|---|---|---|
 | REQ-F-SEN-01 | The **radar** shall provide range, azimuth, range rate and RCS per object with configurable noise. The reflection point shall be the closest point of the vehicle contour. | T |
 | REQ-F-SEN-02 | The radar field of view shall consist of a long-range beam (e.g. 200 m, ±10°) and a short-range beam (e.g. 70 m, ±45°). A rear radar shall be configurable. | T |
 | REQ-F-SEN-03 | The radar shall produce false alarms (stationary reflections). The detection probability shall decrease with range. | T |
@@ -58,6 +65,7 @@ Verification methods: **T** = Test (automated), **D** = Demonstration, **I** = I
 ### 4.3 Fusion and Interpretation (FUS)
 
 | ID | Requirement | Verification |
+|---|---|---|
 | REQ-F-FUS-01 | Radar and camera measurements of the same object shall be fused into one track (longitudinal position dominated by radar, lateral position weighted). | T |
 | REQ-F-FUS-02 | Tracks shall be confirmed after 3 hits and predicted for up to 6 cycles without measurements before deletion. | T |
 | REQ-F-FUS-03 | The relative velocity of each track shall be estimated. | T |
@@ -66,6 +74,7 @@ Verification methods: **T** = Test (automated), **D** = Demonstration, **I** = I
 ### 4.4 Visualization and Export (VIS)
 
 | ID | Requirement | Verification |
+|---|---|---|
 | REQ-F-VIS-01 | The tool shall generate an interactive viewer (single file, works offline) showing a bird's-eye view with road, markings, fields of view, ground truth, radar, camera and fusion data. Layers shall be switchable; play, pause, timeline and speed control shall be available. | T, D |
 | REQ-F-VIS-02 | The viewer shall show a textual situation summary per time step: nearest object ahead/behind per lane, line types between the lanes, list of tracked objects. | D |
 | REQ-F-VIS-03 | The tool shall generate static bird's-eye images at configurable points in time. | T |
@@ -78,6 +87,7 @@ Verification methods: **T** = Test (automated), **D** = Demonstration, **I** = I
 ### 5.1 Perception Quality Targets (apply to all shipped scenarios)
 
 | ID | Metric | Target |
+|---|---|---|
 | NF-ACC-01 | Detection rate of confirmed tracks for **non-occluded** objects within the field of view | ≥ 90 % |
 | NF-ACC-02 | Share of ghost tracks among all confirmed tracks | ≤ 5 % |
 | NF-ACC-03 | Position RMSE (track vs. closest point of the ground-truth contour) | longitudinal ≤ 1.0 m, lateral ≤ 0.5 m |
@@ -89,6 +99,7 @@ Verification: automated acceptance test per scenario; the tool returns a non-zer
 ### 5.2 Further Requirements
 
 | ID | Requirement | Verification |
+|---|---|---|
 | NF-REP-01 | **Reproducibility:** identical input and identical random seed shall produce bit-identical output. | T |
 | NF-REP-02 | Build and execution shall be possible in a container with a fixed toolchain. | D |
 | NF-MNT-01 | The implementation shall use C++20 without runtime dependencies other than the standard library. | I |
@@ -106,4 +117,4 @@ Verification: automated acceptance test per scenario; the tool returns a non-zer
 
 ## 7 Traceability
 
-Each requirement ID is referenced in the test that verifies it. The mapping requirement → test is completed in this document once the tests exist (implementation steps 4–9)  
+Each requirement ID is referenced in the test that verifies it. The mapping requirement → test is completed in this document once the tests exist (implementation steps 4–9).
