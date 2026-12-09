@@ -40,6 +40,7 @@ endif()
 # Core library: all logic lives here, so it can be unit-tested
 # ---------------------------------------------------------------------------
 add_library(hwp_core
+  src/types.cpp
   src/version.cpp)
 add_library(hwp::core ALIAS hwp_core)
 target_include_directories(hwp_core PUBLIC
