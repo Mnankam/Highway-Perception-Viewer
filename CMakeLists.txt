@@ -21,6 +21,7 @@ endif()
 # Options
 # ---------------------------------------------------------------------------
 option(HWP_WARNINGS_AS_ERRORS "Treat compiler warnings as errors" OFF)
+option(HWP_BUILD_TESTS "Build the unit tests" ON)
 
 # ---------------------------------------------------------------------------
 # Common compiler settings (applied to every target that links hwp_options)
@@ -56,3 +57,11 @@ add_executable(hwp_sim app/main.cpp)
 target_link_libraries(hwp_sim PRIVATE hwp::core)
 
 install(TARGETS hwp_sim RUNTIME DESTINATION bin)
+
+# ---------------------------------------------------------------------------
+# Tests
+# ---------------------------------------------------------------------------
+if(HWP_BUILD_TESTS)
+  enable_testing()
+  add_subdirectory(tests)
+endif()
