@@ -1,4 +1,5 @@
 # Highway Perception Viewer
+[![CI](https://github.com/Mnankam/Highway-Perception-Viewer/actions/workflows/ci.yml/badge.svg)](https://github.com/Mnankam/Highway-Perception-Viewer/actions/workflows/ci.yml)
 
 A C++20 tool that visualizes what a (partially) automated vehicle perceives on the
 highway using radar and camera: other vehicles in the ego lane and adjacent lanes,
