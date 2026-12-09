@@ -1,0 +1,12 @@
+# Build output
+build*/
+out/
+
+# Tool caches
+.cache/
+compile_commands.json
+
+# Editor files
+*.swp
+.vscode/
+.idea/
