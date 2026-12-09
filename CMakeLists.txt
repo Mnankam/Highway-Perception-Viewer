@@ -41,6 +41,7 @@ endif()
 # Core library: all logic lives here, so it can be unit-tested
 # ---------------------------------------------------------------------------
 add_library(hwp_core
+  src/scenario.cpp
   src/types.cpp
   src/version.cpp)
 add_library(hwp::core ALIAS hwp_core)

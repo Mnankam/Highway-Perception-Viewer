@@ -16,7 +16,11 @@ if(NOT GTest_FOUND)
 endif()
 
 add_executable(hwp_tests
+  test_scenario.cpp
   test_types.cpp)
+target_link_libraries(hwp_tests PRIVATE hwp::core GTest::gtest_main)
+# Lets tests find the shipped scenario files independent of the working directory
+target_compile_definitions(hwp_tests PRIVATE HWP_SCENARIO_DIR="${PROJECT_SOURCE_DIR}/scenarios")
 target_link_libraries(hwp_tests PRIVATE hwp::core GTest::gtest_main)
 
 include(GoogleTest)
